@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Gold Label Resources Incorporated</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════ */
+:root {
+  --gold:      #D4A017;
+  --gold-lt:   #E8C050;
+  --gold-dk:   #A87C0E;
+  --gold-pale: #FBF3DC;
+
+  --red:       #C8000A;
+  --red-dk:    #8B0005;
+  --red-lt:    #E8303A;
+
+  --black:     #2C2820;
+  --dark:      #1A1714;
+  --panel:     #241E18;
+  --panel2:    #2E2720;
+
+  --off-white: #F5F0E8;
+  --cream:     #F0EBE1;
+  --muted:     #6B6055;
+  --text:      #1A1A1A;
+
+  --nav-h: 68px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--off-white);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+img { display:block; max-width:100%; }
+a { color:inherit; text-decoration:none; }
+
+/* ══ NOISE ══ */
+.noise {
+  position:absolute; inset:0; opacity:.038; pointer-events:none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px;
+}
+
+/* ══ NAV ══ */
+#site-header {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  height:var(--nav-h); display:flex; align-items:center; justify-content:space-between;
+  padding:0 5vw;
+  background:var(--red);
+  border-bottom:3px solid var(--gold);
+}
+.logo-wrap { display:flex; flex-direction:column; line-height:1; cursor:pointer; }
+.logo-main { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#fff; }
+.logo-sub  { font-size:.5rem; letter-spacing:.24em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-top:2px; }
+
+.nav-links { display:flex; align-items:center; gap:2rem; }
+.nav-link  { font-size:.65rem; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.72); cursor:pointer; transition:color .25s; padding:.3rem 0; position:relative; }
+.nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold); transition:width .3s; }
+.nav-link:hover, .nav-link.active { color:var(--gold-lt); }
+.nav-link.active::after, .nav-link:hover::after { width:100%; }
+
+.nav-inquire {
+  font-size:.63rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold); border:1px solid var(--gold); padding:.5rem 1.3rem;
+  cursor:pointer; transition:background .25s, color .25s; margin-left:.5rem;
+}
+.nav-inquire:hover { background:var(--gold); color:var(--red-dk); }
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+.hamburger span { display:block; width:22px; height:1.5px; background:var(--off-white); transition:all .3s; }
+.hamburger.open span:nth-child(1) { transform:translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:translateY(-6.5px) rotate(-45deg); }
+
+.mobile-nav {
+  display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+  background:var(--red-dk); border-bottom:2px solid var(--gold); z-index:490; padding:1.5rem 5vw;
+}
+.mobile-nav .nav-link { display:block; padding:.7rem 0; font-size:.75rem; border-bottom:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.8); }
+.mobile-nav.open { display:block; }
+
+/* ══ HERO ══ */
+.careers-hero {
+  min-height:56vh; display:flex; align-items:flex-end;
+  position:relative; overflow:hidden;
+  padding:calc(var(--nav-h) + 4rem) 5vw 4.5rem;
+  background:var(--red);
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 60%, rgba(0,0,0,.3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 80% 20%, rgba(139,0,5,.6) 0%, transparent 60%),
+    var(--red);
+}
+.hero-deco {
+  position:absolute; right:-4%; bottom:-10%;
+  font-family:'Playfair Display', serif; font-size:30vw; font-weight:900;
+  color:rgba(0,0,0,.07); line-height:1; pointer-events:none; user-select:none;
+  letter-spacing:-.04em;
+}
+.hero-gold-line { position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--gold); }
+.hero-content { position:relative; z-index:2; max-width:860px; animation:riseUp .9s cubic-bezier(.22,.61,.36,1) both; }
+.hero-badge {
+  display:inline-block; font-size:.58rem; letter-spacing:.4em; text-transform:uppercase;
+  color:var(--gold-lt); padding:.38rem .9rem; border:1px solid rgba(232,192,80,.4); margin-bottom:1.6rem;
+}
+.hero-content h1 {
+  font-family:'Playfair Display', serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:900; line-height:.93; letter-spacing:-.02em; color:#fff; margin-bottom:.3em;
+}
+.hero-content h1 em { font-style:italic; color:var(--gold-lt); font-weight:400; }
+.hero-divider { width:50px; height:1px; background:linear-gradient(to right,var(--gold-lt),transparent); margin:1.8rem 0; }
+.hero-content p { font-size:1.05rem; line-height:1.8; color:rgba(255,255,255,.7); max-width:560px; margin-bottom:2rem; }
+.hero-stats { display:flex; gap:2.5rem; flex-wrap:wrap; }
+
+.hero-stat-num  { font-family:'Playfair Display', serif; font-size:2rem; font-weight:900; color:var(--gold-lt); line-height:1; }
+.hero-stat-lbl  { font-size:.58rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-top:3px; }
+
+/* ══ MAIN LAYOUT ══ */
+.careers-main {
+  max-width:1240px; margin:0 auto; padding:5rem 5vw 8rem;
+  display:grid; grid-template-columns:280px 1fr; gap:3.5rem; align-items:start;
+}
+
+/* ══ SIDEBAR / FILTERS ══ */
+.filters-panel {
+  position:sticky; top:calc(var(--nav-h) + 2rem);
+  background:var(--cream); border-top:3px solid var(--gold); padding:2rem;
+}
+.filters-title {
+  font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold-dk);
+  margin-bottom:1.5rem; display:flex; align-items:center; gap:.6rem;
+}
+.filters-title::before { content:''; flex:1; height:1px; background:rgba(200,152,42,.25); }
+
+.filter-group { margin-bottom:1.8rem; }
+.filter-group-label {
+  font-size:.58rem; letter-spacing:.25em; text-transform:uppercase; color:var(--muted);
+  margin-bottom:.8rem; display:block;
+}
+.filter-option {
+  display:flex; align-items:center; gap:.65rem; margin-bottom:.5rem; cursor:pointer;
+}
+.filter-option input[type=checkbox],
+.filter-option input[type=radio] {
+  appearance:none; -webkit-appearance:none;
+  width:14px; height:14px; border:1px solid rgba(107,96,85,.4);
+  background:var(--off-white); cursor:pointer; flex-shrink:0; position:relative;
+  transition:border-color .2s, background .2s;
+}
+.filter-option input[type=checkbox]:checked,
+.filter-option input[type=radio]:checked {
+  background:var(--gold); border-color:var(--gold);
+}
+.filter-option input[type=checkbox]:checked::after {
+  content:''; position:absolute; inset:2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' stroke='%238B0005' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.filter-option input[type=radio]:checked::after {
+  content:''; position:absolute; inset:3px; background:var(--red-dk); border-radius:50%;
+}
+.filter-option label { font-size:.78rem; color:var(--muted); cursor:pointer; transition:color .2s; }
+.filter-option:hover label { color:var(--text); }
+.filter-option:hover input { border-color:var(--gold-dk); }
+
+.filter-count {
+  display:inline-block; font-size:.55rem; background:rgba(200,0,10,.1); color:var(--red);
+  border-radius:0; padding:.1rem .4rem; margin-left:auto; letter-spacing:.1em;
+}
+
+.filters-reset {
+  font-size:.63rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--red); border-bottom:1px solid var(--red); cursor:pointer;
+  transition:opacity .2s; display:inline-block; margin-top:.5rem;
+}
+.filters-reset:hover { opacity:.55; }
+
+.search-box {
+  position:relative; margin-bottom:1.8rem;
+}
+.search-box input {
+  width:100%; background:var(--off-white); border:1px solid rgba(107,96,85,.25);
+  padding:.7rem .7rem .7rem 2.2rem; font-family:'DM Sans', sans-serif; font-size:.82rem;
+  color:var(--text); outline:none; transition:border-color .2s;
+}
+.search-box input::placeholder { color:rgba(107,96,85,.5); }
+.search-box input:focus { border-color:var(--gold); }
+.search-box svg { position:absolute; left:.65rem; top:50%; transform:translateY(-50%); opacity:.4; }
+
+/* ══ JOB LISTINGS AREA ══ */
+.listings-header {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;
+}
+.listings-header h2 {
+  font-family:'Playfair Display', serif; font-size:clamp(1.4rem,2.5vw,2rem); font-weight:700; color:var(--text);
+}
+.listings-header h2 em { font-style:italic; color:var(--red); font-weight:400; }
+.results-count {
+  font-size:.65rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+}
+.results-count span { color:var(--gold-dk); font-weight:500; }
+
+.sort-bar {
+  display:flex; align-items:center; gap:.8rem; margin-bottom:2rem;
+  border-bottom:1px solid rgba(107,96,85,.15); padding-bottom:1rem;
+}
+.sort-label { font-size:.6rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+.sort-btn {
+  font-size:.62rem; letter-spacing:.15em; text-transform:uppercase; padding:.3rem .8rem;
+  border:1px solid transparent; color:var(--muted); cursor:pointer; transition:all .2s; background:transparent;
+}
+.sort-btn.active, .sort-btn:hover { border-color:var(--gold); color:var(--gold-dk); }
+
+/* ══ JOB CARDS ══ */
+.jobs-list { display:flex; flex-direction:column; gap:1.5px; background:rgba(200,0,10,.1); }
+
+.job-card {
+  background:var(--off-white); padding:2.2rem 2.5rem;
+  position:relative; overflow:hidden;
+  transition:background .3s, transform .2s;
+  cursor:pointer;
+  display:grid; grid-template-columns:1fr auto; gap:1.5rem; align-items:start;
+}
+.job-card:hover { background:var(--cream); }
+.job-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--gold); transform:scaleY(0); transform-origin:top; transition:transform .35s;
+}
+.job-card:hover::before { transform:scaleY(1); }
+.job-card.featured-job { background:var(--gold-pale); border-left:3px solid var(--gold); }
+.job-card.featured-job::before { display:none; }
+.job-card.featured-job:hover { background:#f5ebcc; }
+
+.job-dept {
+  font-size:.55rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--red); margin-bottom:.6rem;
+  display:flex; align-items:center; gap:.5rem;
+}
+.job-dept::before { content:''; width:16px; height:1px; background:var(--red); }
+
+.job-title {
+  font-family:'Playfair Display', serif; font-size:1.25rem; font-weight:700;
+  color:var(--text); margin-bottom:.6rem; line-height:1.2;
+  transition:color .2s;
+}
+.job-card:hover .job-title { color:var(--red-dk); }
+
+.job-meta { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:.8rem; }
+.job-tag {
+  font-size:.58rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted); border:1px solid rgba(107,96,85,.2); padding:.22rem .6rem;
+}
+.job-tag.type-full   { border-color:rgba(200,0,10,.25); color:var(--red); }
+.job-tag.type-part   { border-color:rgba(212,160,23,.3); color:var(--gold-dk); }
+.job-tag.type-field  { border-color:rgba(107,96,85,.3); }
+
+.job-desc {
+  font-size:.82rem; line-height:1.72; color:var(--muted); max-width:640px;
+}
+
+.job-actions { display:flex; flex-direction:column; align-items:flex-end; gap:.8rem; padding-top:.2rem; }
+
+.job-apply-btn {
+  display:inline-block; font-size:.63rem; letter-spacing:.18em; text-transform:uppercase;
+  background:var(--gold); color:var(--red-dk); padding:.7rem 1.5rem; font-weight:500;
+  transition:background .25s, transform .2s; white-space:nowrap;
+}
+.job-apply-btn:hover { background:var(--gold-lt); transform:translateY(-1px); }
+
+.job-location {
+  font-size:.65rem; letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(107,96,85,.6); display:flex; align-items:center; gap:.35rem;
+}
+.job-location svg { opacity:.5; }
+
+.featured-badge {
+  font-size:.52rem; letter-spacing:.22em; text-transform:uppercase;
+  background:var(--gold); color:var(--red-dk); padding:.2rem .6rem; font-weight:500;
+  display:inline-block; margin-bottom:.6rem;
+}
+
+/* No results */
+.no-results {
+  display:none; padding:4rem 2rem; text-align:center; background:var(--cream);
+  border-top:1px solid rgba(107,96,85,.1);
+}
+.no-results.show { display:block; }
+.no-results h3 { font-family:'Playfair Display', serif; font-size:1.4rem; color:var(--text); margin-bottom:.5rem; }
+.no-results p { font-size:.85rem; color:var(--muted); }
+
+/* ══ CTA BAND ══ */
+.cta-band {
+  background:var(--red-dk); padding:5rem 5vw; text-align:center;
+  position:relative; overflow:hidden; border-top:3px solid var(--gold);
+}
+.cta-band::before {
+  content:'JOIN'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  font-family:'Playfair Display', serif; font-size:22vw; font-weight:900;
+  color:rgba(255,255,255,.03); line-height:1; pointer-events:none; white-space:nowrap;
+}
+.cta-band-inner { position:relative; z-index:1; max-width:640px; margin:0 auto; }
+.cta-band h2 {
+  font-family:'Playfair Display', serif; font-size:clamp(2rem,5vw,3.5rem); font-weight:700;
+  color:#fff; line-height:1.1; margin:1rem 0 1.5rem;
+}
+.cta-band h2 em { font-style:italic; color:var(--gold); font-weight:400; }
+.cta-band p { font-size:1rem; line-height:1.8; color:rgba(255,255,255,.6); margin-bottom:2.5rem; }
+.eyebrow-white {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.6rem; letter-spacing:.38em; text-transform:uppercase; color:var(--gold-lt);
+}
+.eyebrow-white::before, .eyebrow-white::after { content:''; width:26px; height:1px; background:var(--gold-lt); }
+.btn-gold {
+  display:inline-block; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+  background:var(--gold); color:var(--red-dk); padding:.9rem 2.2rem; font-weight:500;
+  transition:background .25s, transform .2s; cursor:pointer; border:none; margin:.4rem;
+}
+.btn-gold:hover { background:var(--gold-lt); transform:translateY(-2px); }
+.btn-ghost-red {
+  display:inline-block; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.3); color:#fff; padding:.9rem 2.2rem;
+  transition:border-color .25s, color .25s; cursor:pointer; margin:.4rem;
+}
+.btn-ghost-red:hover { border-color:var(--gold-lt); color:var(--gold-lt); }
+
+/* ══ FOOTER ══ */
+#site-footer { background:var(--black); padding:3.5rem 5vw 2rem; border-top:4px solid var(--gold); }
+.footer-inner { max-width:1140px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(255,255,255,.07); }
+.footer-brand-name { font-family:'Playfair Display', serif; font-size:1rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--gold); }
+.footer-brand-sub  { font-size:.48rem; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-top:2px; }
+.footer-links { display:flex; gap:2rem; flex-wrap:wrap; }
+.footer-links a, .footer-links span {
+  font-size:.65rem; letter-spacing:.16em; text-transform:uppercase;
+  color:rgba(70, 3, 3, 0.35); transition:color .25s; cursor:pointer;
+}
+.footer-links a:hover, .footer-links span:hover { color:var(--gold); }
+.footer-bottom { max-width:1140px; margin:1.2rem auto 0; font-size:.58rem; letter-spacing:.1em; color:rgba(255,255,255,.18); }
+
+/* ══ REVEAL ══ */
+.reveal { opacity:0; transform:translateY(20px); transition:opacity .65s ease, transform .65s ease; }
+.reveal.in { opacity:1; transform:none; }
+
+/* ══ ANIMATIONS ══ */
+@keyframes riseUp { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;} }
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  .nav-links, .nav-inquire { display:none; }
+  .hamburger { display:flex; }
+  .careers-main { grid-template-columns:1fr; }
+  .filters-panel { position:static; }
+  .job-card { grid-template-columns:1fr; }
+  .job-actions { align-items:flex-start; flex-direction:row; flex-wrap:wrap; align-items:center; }
+}
+@media(max-width:560px){
+  .hero-stats { gap:1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<header id="site-header">
+  <a class="logo-wrap" href="goldlabel-websites.html">
+    <div class="logo-main">Gold Label</div>
+    <div class="logo-sub">Resources Incorporated</div>
+  </a>
+  <nav class="nav-links">
+    <a class="nav-link" href="goldlabel-websites.html">Home</a>
+    <a class="nav-link" href="goldlabel-websites.html#mission">Mission</a>
+    <a class="nav-link" href="goldlabel-websites.html#vision">Vision</a>
+    <a class="nav-link active" href="#">Careers</a>
+    <span class="nav-inquire" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdKQz5hP5FFUoB95HIaJRX0iT4J0lZQK9LqKRikPRgtwlpOVA/viewform','_blank')">Inquire</span>
+  </nav>
+  <div class="hamburger" id="ham" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a class="nav-link" href="goldlabel-websites.html">Home</a>
+  <a class="nav-link" href="goldlabel-websites.html">Mission</a>
+  <a class="nav-link" href="goldlabel-websites.html">Vision</a>
+  <span class="nav-link active">Careers</span>
+  <span class="nav-link" style="color:var(--gold);" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSdKQz5hP5FFUoB95HIaJRX0iT4J0lZQK9LqKRikPRgtwlpOVA/viewform','_blank')">Inquire Here ↗</span>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="careers-hero">
+  <div class="hero-bg"></div>
+  <div class="noise"></div>
+  <div class="hero-deco">WORK</div>
+  <div class="hero-gold-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">We're Hiring — Join the Gold Label Family</div>
+    <h1>Build Your<br><em>Career</em> Here.</h1>
+    <div class="hero-divider"></div>
+    <p>Be part of a proudly all-Filipino company that has been bringing quality, passion, and taste to every table for over 55 years.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">14</div>
+        <div class="hero-stat-lbl">Open Positions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-lbl">Departments</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">55+</div>
+        <div class="hero-stat-lbl">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MAIN ══ -->
+<div class="careers-main">
+
+  <!-- SIDEBAR FILTERS -->
+  <aside class="filters-panel reveal">
+    <div class="filters-title">Filters</div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="search-input" placeholder="Search roles…" autocomplete="off">
+    </div>
+
+    <!-- Department -->
+    <div class="filter-group">
+      <span class="filter-group-label">Department</span>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="Human Resources" checked>
+        <label>Human Resources</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="Accounting" checked>
+        <label>Accounting</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="sales-marketing" checked>
+        <label>Sales &amp; Marketing</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="IT" checked>
+        <label>Information Technology &amp; System Admin</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="Encoder" checked>
+        <label>Encoder</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="dept" value="Warehouse-Assistant" checked>
+        <label>Warehouse Assistant</label>
+      </label>
+    </div>
+
+    <!-- Employment Type -->
+    <div class="filter-group">
+      <span class="filter-group-label">Employment Type</span>
+      <label class="filter-option">
+        <input type="checkbox" name="type" value="full-time" checked>
+        <label>Full-time</label>
+      </label>
+      <label class="filter-option">
+        <input type="checkbox" name="type" value="part-time" checked>
+        <label>Part-time</label>
+      </label>
+    </div>
+    <span class="filters-reset" id="reset-filters">Clear All Filters</span>
+  </aside>
+
+  <!-- JOB LISTINGS -->
+  <div>
+    <div class="listings-header reveal">
+      <h2>Open <em>Positions</em></h2>
+      <div class="results-count">Showing <span id="visible-count">14</span> of 14 roles</div>
+    </div>
+
+    <div class="sort-bar reveal">
+      <span class="sort-label">Sort by:</span>
+      <button class="sort-btn active" data-sort="newest">Newest</button>
+      <button class="sort-btn" data-sort="dept">Department</button>
+      <button class="sort-btn" data-sort="alpha">A–Z</button>
+    </div>
+
+    <div class="jobs-list" id="jobs-list">
+
+      <!-- ── PRODUCTION ── -->
+      <div class="job-card reveal featured-job"
+           data-dept="production" data-type="full-time" data-setup="on-site"
+           data-title="Production Supervisor">
+        <div class="job-left">
+          <div class="featured-badge">Featured</div>
+          <div class="job-dept">Production</div>
+          <div class="job-title">Production Supervisor</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Oversee daily production operations, enforce quality standards, and lead a dedicated floor team. You will coordinate with QA, R&D, and logistics to ensure seamless, on-time manufacturing of all Gold Label products.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="production" data-type="full-time" data-setup="on-site"
+           data-title="Production Line Operator">
+        <div class="job-left">
+          <div class="job-dept">Production</div>
+          <div class="job-title">Production Line Operator</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Operate and monitor automated noodle and pasta production lines. Ensure correct settings, hygiene compliance, and flag any anomalies for immediate resolution.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="production" data-type="full-time" data-setup="on-site"
+           data-title="Packaging Technician">
+        <div class="job-left">
+          <div class="job-dept">Production</div>
+          <div class="job-title">Packaging Technician</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Handle packaging equipment for finished goods. Maintain correct weights, seals, and labeling accuracy per Gold Label's exacting standards before products leave the facility.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <!-- ── QUALITY ASSURANCE ── -->
+      <div class="job-card reveal"
+           data-dept="quality-assurance" data-type="full-time" data-setup="on-site"
+           data-title="QA Specialist">
+        <div class="job-left">
+          <div class="job-dept">Quality Assurance</div>
+          <div class="job-title">QA Specialist</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Monitor and enforce quality control protocols at every production stage. Conduct in-process and finished-product inspections to ensure every Gold Label item meets our non-negotiable standards.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="quality-assurance" data-type="full-time" data-setup="on-site"
+           data-title="Food Safety Officer">
+        <div class="job-left">
+          <div class="job-dept">Quality Assurance</div>
+          <div class="job-title">Food Safety Officer</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Implement and maintain HACCP, GMP, and food safety management systems. Conduct audits, train staff on food safety best practices, and liaise with regulatory bodies.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SALES & MARKETING ── -->
+      <div class="job-card reveal"
+           data-dept="sales-marketing" data-type="full-time" data-setup="field-based"
+           data-title="Sales Representative">
+        <div class="job-left">
+          <div class="job-dept">Sales &amp; Marketing</div>
+          <div class="job-title">Sales Representative</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">Field-based</span>
+            <span class="job-tag">NCR / Luzon</span>
+          </div>
+          <div class="job-desc">Build and maintain relationships with key retail, wholesale, and foodservice accounts. Drive distribution and in-store visibility of Gold Label products across your assigned territory.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            NCR / Luzon (Field)
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="sales-marketing" data-type="full-time" data-setup="field-based"
+           data-title="Key Account Manager">
+        <div class="job-left">
+          <div class="job-dept">Sales &amp; Marketing</div>
+          <div class="job-title">Key Account Manager</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">Field-based</span>
+            <span class="job-tag">Nationwide</span>
+          </div>
+          <div class="job-desc">Manage strategic modern-trade and institutional accounts. Develop joint business plans, negotiate shelf space, and grow Gold Label's share of the premium noodle and pasta market.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Nationwide
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="sales-marketing" data-type="full-time" data-setup="hybrid"
+           data-title="Brand Marketing Associate">
+        <div class="job-left">
+          <div class="job-dept">Sales &amp; Marketing</div>
+          <div class="job-title">Brand Marketing Associate</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">Hybrid</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Support the execution of brand campaigns, trade activations, and digital initiatives. Work closely with the marketing team to amplify Gold Label's heritage and grow brand awareness nationwide.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City (Hybrid)
+          </div>
+        </div>
+      </div>
+
+      <!-- ── R&D ── -->
+      <div class="job-card reveal"
+           data-dept="rd" data-type="full-time" data-setup="on-site"
+           data-title="R&D Food Technologist">
+        <div class="job-left">
+          <div class="job-dept">Research &amp; Development</div>
+          <div class="job-title">R&amp;D Food Technologist</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Develop and improve product formulations for noodles, pasta, and condiments. Collaborate with production to scale up new recipes while staying true to Gold Label's signature taste and heritage.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="rd" data-type="contractual" data-setup="on-site"
+           data-title="Sensory Evaluation Analyst">
+        <div class="job-left">
+          <div class="job-dept">Research &amp; Development</div>
+          <div class="job-title">Sensory Evaluation Analyst</div>
+          <div class="job-meta">
+            <span class="job-tag type-part">Contractual</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Conduct and document sensory panel evaluations for new and existing products. Provide data-driven feedback that guides formulation decisions and ensures authentic Filipino taste profiles.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <!-- ── OPERATIONS ── -->
+      <div class="job-card reveal"
+           data-dept="operations" data-type="full-time" data-setup="on-site"
+           data-title="Logistics Coordinator">
+        <div class="job-left">
+          <div class="job-dept">Operations</div>
+          <div class="job-title">Logistics Coordinator</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Coordinate inbound raw materials and outbound finished-goods logistics. Ensure on-time delivery to distributors and accounts while optimizing cost and maintaining cold-chain integrity where required.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="operations" data-type="full-time" data-setup="on-site"
+           data-title="Procurement Officer">
+        <div class="job-left">
+          <div class="job-dept">Operations</div>
+          <div class="job-title">Procurement Officer</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Source and negotiate with suppliers for raw materials, packaging, and indirect goods. Ensure a stable, cost-effective supply chain that upholds Gold Label's quality commitments.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CORPORATE ── -->
+      <div class="job-card reveal"
+           data-dept="corporate" data-type="full-time" data-setup="hybrid"
+           data-title="HR & Talent Acquisition Specialist">
+        <div class="job-left">
+          <div class="job-dept">Corporate</div>
+          <div class="job-title">HR &amp; Talent Acquisition Specialist</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">Hybrid</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Lead end-to-end recruitment for all departments, manage onboarding, and support employee engagement programs that reflect Gold Label's family-driven culture.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card reveal"
+           data-dept="corporate" data-type="full-time" data-setup="on-site"
+           data-title="Finance &amp; Accounting Associate">
+        <div class="job-left">
+          <div class="job-dept">Corporate</div>
+          <div class="job-title">Finance &amp; Accounting Associate</div>
+          <div class="job-meta">
+            <span class="job-tag type-full">Full-time</span>
+            <span class="job-tag">On-site</span>
+            <span class="job-tag">Malabon City</span>
+          </div>
+          <div class="job-desc">Handle accounts payable/receivable, financial reporting, and budget monitoring. Support month-end closing and ensure compliance with BIR regulations and internal controls.</div>
+        </div>
+        <div class="job-actions">
+          <a class="job-apply-btn" href="https://www.goldlabeljobs.com/" target="_blank">Apply Now →</a>
+          <div class="job-location">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Malabon City, Metro Manila
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /jobs-list -->
+
+    <!-- No results message -->
+    <div class="no-results" id="no-results">
+      <h3>No roles found</h3>
+      <p>Try adjusting your filters or search terms, or <a href="https://www.goldlabeljobs.com/" target="_blank" style="color:var(--red);border-bottom:1px solid var(--red);">browse all openings</a> on the careers portal.</p>
+    </div>
+
+  </div><!-- /listings col -->
+</div><!-- /careers-main -->
+
+<!-- ══ CTA BAND ══ -->
+<section class="cta-band">
+  <div class="cta-band-inner">
+    <div class="eyebrow-white">Gold Label Resources Inc.</div>
+    <h2>Don't see your <em>role?</em></h2>
+    <p>We're always looking for passionate, driven Filipinos. Send us your CV and let us know how you'd like to contribute to the Gold Label story.</p>
+    <div>
+      <a class="btn-gold" href="https://www.goldlabeljobs.com/" target="_blank">Explore All Openings ↗</a>
+      <a class="btn-ghost-red" href="https://docs.google.com/forms/d/e/1FAIpQLSdKQz5hP5FFUoB95HIaJRX0iT4J0lZQK9LqKRikPRgtwlpOVA/viewform" target="_blank">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Gold Label</div>
+      <div class="footer-brand-sub">Resources Incorporated · Est. 1969</div>
+    </div>
+    <nav class="footer-links">
+      <a href="goldlabel-website.html">Home</a>
+      <a href="https://www.goldlabel.com.ph/" target="_blank">Products</a>
+      <a href="https://www.facebook.com/DeliciousSpecialNoodles/" target="_blank">Facebook</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdKQz5hP5FFUoB95HIaJRX0iT4J0lZQK9LqKRikPRgtwlpOVA/viewform" target="_blank">Inquire</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">© 2024 Gold Label Resources Incorporated. All rights reserved. Proudly Filipino.</div>
+</footer>
+
+<script>
+/* ── MOBILE NAV ── */
+function toggleMobile(){
+  document.getElementById('mobile-nav').classList.toggle('open');
+  document.getElementById('ham').classList.toggle('open');
+}
+
+/* ── FILTER & SEARCH ENGINE ── */
+const searchInput   = document.getElementById('search-input');
+const deptBoxes     = document.querySelectorAll('input[name="dept"]');
+const typeBoxes     = document.querySelectorAll('input[name="type"]');
+const setupBoxes    = document.querySelectorAll('input[name="setup"]');
+const countEl       = document.getElementById('visible-count');
+const noResults     = document.getElementById('no-results');
+const allCards      = document.querySelectorAll('#jobs-list .job-card');
+
+function getChecked(boxes){
+  return [...boxes].filter(b => b.checked).map(b => b.value);
+}
+
+function applyFilters(){
+  const query   = searchInput.value.trim().toLowerCase();
+  const depts   = getChecked(deptBoxes);
+  const types   = getChecked(typeBoxes);
+  const setups  = getChecked(setupBoxes);
+  let visible = 0;
+
+  allCards.forEach(card => {
+    const dept  = card.dataset.dept;
+    const type  = card.dataset.type;
+    const setup = card.dataset.setup;
+    const title = card.dataset.title.toLowerCase();
+
+    const matchDept  = depts.includes(dept);
+    const matchType  = types.includes(type);
+    const matchSetup = setups.includes(setup);
+    const matchQuery = query === '' || title.includes(query) ||
+                       card.querySelector('.job-desc').textContent.toLowerCase().includes(query);
+
+    if(matchDept && matchType && matchSetup && matchQuery){
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  countEl.textContent = visible;
+  noResults.classList.toggle('show', visible === 0);
+}
+
+// Bind all filter inputs
+[...deptBoxes, ...typeBoxes, ...setupBoxes].forEach(cb => cb.addEventListener('change', applyFilters));
+searchInput.addEventListener('input', applyFilters);
+
+/* ── RESET ── */
+document.getElementById('reset-filters').addEventListener('click', () => {
+  [...deptBoxes, ...typeBoxes, ...setupBoxes].forEach(cb => cb.checked = true);
+  searchInput.value = '';
+  applyFilters();
+});
+
+/* ── SORT ── */
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const sort = this.dataset.sort;
+    const list = document.getElementById('jobs-list');
+    const cards = [...list.querySelectorAll('.job-card')];
+
+    cards.sort((a, b) => {
+      if(sort === 'alpha'){
+        return a.dataset.title.localeCompare(b.dataset.title);
+      } else if(sort === 'dept'){
+        return a.dataset.dept.localeCompare(b.dataset.dept);
+      }
+      // newest — restore original DOM order via index
+      return 0;
+    });
+
+    if(sort === 'newest'){
+      // Re-insert in original order (we stored them in allCards which is NodeList order)
+      allCards.forEach(c => list.appendChild(c));
+    } else {
+      cards.forEach(c => list.appendChild(c));
+    }
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+(function initReveal(){
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('in'), i * 55);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold:.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
